@@ -23,6 +23,9 @@ describe('env-builder', () => {
     expect(buildEnv('claude', { purpose: 'p', config: cfg() }).ANTHROPIC_API_KEY).toBeUndefined();
     expect(buildEnv('claude', { purpose: 'p', config: cfg({ ANTHROPIC_API_KEY: 'sk-ant-abcdefgh1234' }) }).ANTHROPIC_API_KEY).toBe('sk-ant-abcdefgh1234');
     expect(buildEnv('claude', { purpose: 'p', config: cfg(), apiKey: 'sk-ant-zzzzzzzz9999' }).ANTHROPIC_API_KEY).toBe('sk-ant-zzzzzzzz9999');
+    expect(buildEnv('claude', { purpose: 'p', config: cfg() }).CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
+    expect(buildEnv('claude', { purpose: 'p', config: cfg({ CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat01-abcdefgh' }) }).CLAUDE_CODE_OAUTH_TOKEN).toBe('sk-ant-oat01-abcdefgh');
+    expect(buildEnv('git', { purpose: 'p', config: cfg({ CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat01-abcdefgh' }) }).CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
   });
   it('always sets telemetry vars, proxy and homes', () => {
     const e = buildEnv('claude', { purpose: 'scan.1.claude.mapping', config: cfg() });

@@ -21,7 +21,7 @@ export interface Config {
   egressPort: number; egressHost: string; egressAllowlist: AllowEntry[];
   egressSharedDir: string; egressAppUrl: string; egressIngressPort: number | undefined;
   egressIngressTarget: string | undefined; egressHostOverrides: Record<string, string>;
-  subprocessPath: string; anthropicApiKey: string | undefined;
+  subprocessPath: string; anthropicApiKey: string | undefined; claudeOauthToken: string | undefined;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv): Config {
@@ -51,6 +51,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): Config {
     egressIngressTarget: e.EGRESS_INGRESS_TARGET ?? (e.EGRESS_INGRESS_PORT ? 'app:8417' : undefined),
     egressHostOverrides: e.EGRESS_HOST_OVERRIDES,
     subprocessPath: e.SCANNER_SUBPROCESS_PATH, anthropicApiKey: e.ANTHROPIC_API_KEY,
+    claudeOauthToken: e.CLAUDE_CODE_OAUTH_TOKEN,
   };
 }
 

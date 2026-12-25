@@ -24,6 +24,8 @@ export function buildSubprocessEnv(kind: SubprocessKind, ctx: EnvContext): Recor
     if (kind === 'claude-pty') env.TERM = 'xterm-256color';
     const key = ctx.apiKey ?? c.anthropicApiKey;
     if (key) { registerSecret(key, 'anthropic-key'); env.ANTHROPIC_API_KEY = key; }
+    // Long-lived subscription token (`claude setup-token`), used when no API key is set.
+    else if (c.claudeOauthToken) { registerSecret(c.claudeOauthToken, 'claude-oauth-token'); env.CLAUDE_CODE_OAUTH_TOKEN = c.claudeOauthToken; }
   } else {
     env.HOME = path.join(c.dataDir, 'home');
     env.GH_CONFIG_DIR = path.join(c.dataDir, 'gh');

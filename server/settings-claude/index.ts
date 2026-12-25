@@ -52,7 +52,7 @@ export function createSettingsClaude(config: Config, opts: {
   };
   apply();
 
-  const cliLoggedIn = (): boolean => existsSync(credFile);
+  const cliLoggedIn = (): boolean => Boolean(config.claudeOauthToken) || existsSync(credFile);
   const activeKey = (): string | undefined => config.anthropicApiKey;
 
   function status(): ClaudeStatus {

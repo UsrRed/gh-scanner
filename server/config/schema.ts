@@ -86,4 +86,5 @@ export const envSchema = z.object({
   EGRESS_INGRESS_TARGET: opt,
   EGRESS_HOST_OVERRIDES: hostOverrides,
   ANTHROPIC_API_KEY: opt,
+  CLAUDE_CODE_OAUTH_TOKEN: opt,
 });
